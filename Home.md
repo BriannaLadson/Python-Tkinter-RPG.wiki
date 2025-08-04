@@ -1,3 +1,3 @@
 # Welcome to the Python-Tkinter-RPG Tutorial!
 
-1. Creating the Window
+1. [Creating the Window](https://github.com/BriannaLadson/Python-Tkinter-RPG/wiki/Creating-the-Window)
