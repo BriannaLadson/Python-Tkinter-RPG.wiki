@@ -33,7 +33,7 @@ The Screen class itself will inherit from Tkinter’s ttk.Frame class, which is 
 class Screen(ttk.Frame):
 ```
 
-Inside the class, we define an __init__ method that takes in the root window as a parameter. This root is the main application window (an instance of Tk).
+Inside the class, we define an ```__init__``` method that takes in the root window as a parameter. This root is the main application window (an instance of Tk).
 
 ```
 class Screen(ttk.Frame):
@@ -45,7 +45,7 @@ class Screen(ttk.Frame):
 * ```super().__init__(root)``` initializes the ttk.Frame and attaches it to the root window.
 * self.root = root stores the root window so we can reference it later (like when switching between screens).
 
-All of our future screen class (like the Start Screen, Play Screen, etc.) will inherit from this Screen class.
+All of our future screen classes (like the Start Screen, Play Screen, etc.) will inherit from this Screen class.
 
 ***
 
@@ -136,7 +136,7 @@ Here we’ve added padx=10 to give the button 10 pixels horizontal spacing on bo
 ### Step 4.5 - Creating the Exit Button
 <img width="1366" height="768" alt="Screenshot (376)" src="https://github.com/user-attachments/assets/7c4e744b-d110-4422-94b7-cfa933f0520b" />
 
-Lastly, we’ll create the Exit button. this one will go in the same options_fr frame as the other two buttons so that all three are aligned in a single row.
+Lastly, we’ll create the Exit button. This one will go in the same options_fr frame as the other two buttons so that all three are aligned in a single row.
 
 We’ll set its command option to root.destroy, which closes the window and ends the program when clicked.
 
@@ -169,7 +169,7 @@ This lets us access everything inside screens.py, including our StartScreen clas
 ## Step 6 - Display the Start Screen
 Now we can create and display the Start Screen when the program runs.
 
-If the ```if __name__ == “__main__”:``` section of main.py, create a StartScreen object and pack it so it fills the window.
+In the ```if __name__ == “__main__”:``` section of main.py, create a StartScreen object and pack it so it fills the window.
 
 ```
 root.start_screen = screens.StartScreen(root)
