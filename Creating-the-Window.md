@@ -97,3 +97,6 @@ If you run the code, a full screen window for the game should be displayed.
 The next step in the tutorial is to create the start screen. We'll be making something similar to this:
 
 <img width="960" height="540" alt="Part 1 Image 2" src="https://github.com/user-attachments/assets/b587017b-f84d-4ed5-86f2-0c63129fa3ef" />
+
+
+[Part 2: Creating the Start Screen](https://github.com/BriannaLadson/Python-Tkinter-RPG/wiki/Creating-the-Start-Screen)
