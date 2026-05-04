@@ -6,4 +6,4 @@
 ***
 ## Other Tutorials
 ### NPCs
-* [How to Procedurally Generate NPCs in Python]()
+* [How to Procedurally Generate NPCs in Python](https://github.com/BriannaLadson/Python-Tkinter-RPG/wiki/How-to-Procedurally-Generate-NPCs-in-Python)
