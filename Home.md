@@ -2,3 +2,8 @@
 
 1. [Creating the Window](https://github.com/BriannaLadson/Python-Tkinter-RPG/wiki/Creating-the-Window)
 2. [Creating the Start Screen](https://github.com/BriannaLadson/Python-Tkinter-RPG/wiki/Creating-the-Start-Screen)
+
+***
+## Other Tutorials
+### NPCs
+* [How to Procedurally Generate NPCs in Python]()
