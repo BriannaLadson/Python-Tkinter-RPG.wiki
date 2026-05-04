@@ -494,3 +494,14 @@ if __name__ == "__main__":
  
      generation_screen()
 ```
+
+***
+
+# Adding User Input
+Now, we need to connect the NPC Generator to the Generation Screen by adding player input but first we need to remove the test code from the previous section.
+
+This is the if statement with the test code.
+
+```
+
+```
