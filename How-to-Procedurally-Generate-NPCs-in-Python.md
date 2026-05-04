@@ -503,5 +503,490 @@ Now, we need to connect the NPC Generator to the Generation Screen by adding pla
 This is the if statement with the test code.
 
 ```
+if __name__ == "__main__":
+     npc_generator = NPCGenerator()
+
+     # For Testing Only. Remove Later!
+     npc_generator.generate_npcs()
+
+     for npc in npc_generator.npcs:
+          print(npc.name)
+
+     input()
+     ###
+
+     generation_screen()
+```
+
+This is the if statement without the test code. It should look like this.
 
 ```
+if __name__ == "__main__":
+     npc_generator = NPCGenerator()
+
+     generation_screen()
+```
+
+Now we need to place generation_screen() inside of a while loop.
+
+```
+if __name__ == "__main__":
+     npc_generator = NPCGenerator()
+
+     while True:
+          generation_screen()
+```
+
+Next, we need to capture player input and then automatically make it lowercase.
+
+```
+if __name__ == "__main__":
+     npc_generator = NPCGenerator()
+
+     while True:
+          generation_screen()
+
+          choice = input("\n-->").lower()
+```
+
+Then we need to check if the user enters the letter g, the letter q, or a digit.
+
+```
+if __name__ == "__main__":
+     npc_generator = NPCGenerator()
+
+     while True:
+          generation_screen()
+
+          choice = input("\n-->").lower()
+
+          if choice == "g":
+               pass
+
+          elif choice.isdigit():
+               pass
+
+          elif choice == "q":
+               pass
+```
+
+Entering ‘q’ allows the user to completely exit the program, which we can do by breaking out of the loop.
+
+```
+if __name__ == "__main__":
+     npc_generator = NPCGenerator()
+
+     while True:
+          generation_screen()
+
+          choice = input("\n-->").lower()
+
+          if choice == "g":
+               pass
+
+          elif choice.isdigit():
+               pass
+
+          elif choice == "q":
+               break
+```
+
+When the user enters ‘g’, we want to generate a new set of NPCs so we’ll just call the generator’s **generate_npcs** method.
+
+```
+if __name__ == "__main__":
+     npc_generator = NPCGenerator()
+
+     while True:
+          generation_screen()
+
+          choice = input("\n-->").lower()
+
+          if choice == "g":
+               npc_generator.generate_npcs()
+
+          elif choice.isdigit():
+               pass
+
+          elif choice == "q":
+               break
+```
+
+Now that we can generate NPCs on command, we need to make it where we can see those NPCs on the Generation Screen. We’ll do that by passing in the list of NPCs and displaying the name of each NPC in a numbered list.
+
+```
+def generation_screen(npcs):
+     print_title("Generate NPCs")
+
+     print("[G]enerate, [#] View NPC, [Q]uit\n")
+
+     for i, npc in enumerate(npcs, start=1):
+          print(f"{i}. {npc.name}")
+```
+
+Since we added the NPCs parameter to the generation_screen function, we now have to actually pass the NPCs list from the generator into the function inside of the if statement.
+
+```
+if __name__ == "__main__":
+     npc_generator = NPCGenerator()
+
+     while True:
+          generation_screen(npc_generator.npcs)
+
+          choice = input("\n-->").lower()
+
+          if choice == "g":
+               npc_generator.generate_npcs()
+
+          elif choice.isdigit():
+               pass
+
+          elif choice == "q":
+               break
+```
+
+## Result
+You should be able to enter ‘g’ to generate a new set of NPCs whose names should appear on the Generation Screen.
+
+<img width="720" height="405" alt="1_9j5nqvpiRnZWH5mYdqbuvA" src="https://github.com/user-attachments/assets/124222a2-b060-41a2-90f0-c38bd653aa1d" />
+
+You should also be able to enter ‘q’ to exit the program. You can tell that it has exited if you can see the current working directory.
+
+<img width="720" height="405" alt="1_yt5-r6I9XC7VCrXSmjZSrw" src="https://github.com/user-attachments/assets/9755b5f8-05eb-4ffd-9e34-f7fdaa6393bb" />
+
+## Section Code
+Here is the code for this section.
+
+```
+import os
+import random
+
+def print_title(title):
+ os.system("cls")
+ 
+ print("-" * len(title))
+ 
+ print(title)
+ 
+ print("-" * len(title))
+ 
+def generation_screen(npcs):
+ print_title("Generate NPCs")
+ 
+ print("[G]enerate, [#] View NPC, [Q]uit\n")
+ 
+ for i, npc in enumerate(npcs, start=1):
+  print(f"{i}. {npc.name}")
+ 
+class NPCGenerator:
+ def __init__(self):
+  self.npcs = []
+  
+  self.first_names = [
+   "Aelric",
+   "Lyanna",
+   "Thorne",
+   "Elowen",
+   "Kael",
+  ]
+  
+  self.last_names = [
+   "Stormveil",
+   "Nightwhisper",
+   "Ironwood",
+   "Duskryn",
+   "Shadowmere",
+  ]
+  
+  self.races = [
+   "Human",
+   "Dwarf",
+   "Elf",
+   "Goblin",
+   "Ork",
+  ]
+  
+  self.professions = [
+   "Warrior",
+   "Mage",
+   "Thief",
+  ]
+  
+ def generate_npcs(self):
+  self.npcs = []
+  
+  for _ in range(10):
+   self.generate_npc()
+   
+ def generate_npc(self):
+  first_name = random.choice(self.first_names)
+  last_name = random.choice(self.last_names)
+  
+  race = random.choice(self.races)
+  
+  profession = random.choice(self.professions)
+  
+  npc = NPC(
+   first_name,
+   last_name,
+   race,
+   profession
+  )
+  
+  self.npcs.append(npc)
+  
+class NPC:
+ def __init__(self, first_name, last_name, race, profession):
+  self.first_name = first_name
+  
+  self.last_name = last_name
+  
+  self.name = f"{first_name} {last_name}"
+  
+  self.race = race
+  
+  self.profession = profession
+
+if __name__ == "__main__":
+ npc_generator = NPCGenerator()
+ 
+ while True:
+  generation_screen(npc_generator.npcs)
+  
+  choice = input("\n-->").lower()
+  
+  if choice == "g":
+   npc_generator.generate_npcs()
+   
+  elif choice.isdigit():
+   pass
+   
+  elif choice == "q":
+   break
+
+```
+
+***
+
+# NPC Screen
+The final thing we have to add is the NPC Screen that displays all of the NPC’s information. Let’s start by creating a npc_screen function with an npc parameter.
+
+```
+def npc_screen(npc):
+ pass
+```
+
+Now, we’ll add print statements that displays the NPC’s name, race, and profession.
+
+```
+def npc_screen(npc):
+ print_title(f"NPC: {npc.name}")
+ 
+ print(f"Name: {npc.name}")
+ 
+ print(f"\nRace: {npc.race}")
+ 
+ print(f"\nProfession: {npc.profession}")
+```
+
+Then we’ll tell the user that they can hit Enter to exit the NPC Screen and return to the Generation Screen and wait for their input.
+
+```
+def npc_screen(npc):
+ print_title(f"NPC: {npc.name}")
+ 
+ print(f"Name: {npc.name}")
+ 
+ print(f"\nRace: {npc.race}")
+ 
+ print(f"\nProfession: {npc.profession}")
+ 
+ print("\nPress Enter to go back...")
+ 
+ input()
+```
+
+In order to get to the NPC Screen the user has to enter the number that corresponds to the NPC they want to view. The NPCs are displayed with one-based indexing but they’re stored in the generator list with zero-based indexing, meaning that we have to convert the user input from one-based to zero-based.
+
+```
+if __name__ == "__main__":
+ npc_generator = NPCGenerator()
+ 
+ while True:
+  generation_screen(npc_generator.npcs)
+  
+  choice = input("\n-->").lower()
+  
+  if choice == "g":
+   npc_generator.generate_npcs()
+   
+  elif choice.isdigit():
+   index = int(choice) - 1
+   
+  elif choice == "q":
+   break
+```
+
+Now that the input is zero-based, we have to check if there’s an NPC in the list that corresponds to that index. If so, call npc_screen and pass in the correct NPC object.
+
+```
+if __name__ == "__main__":
+ npc_generator = NPCGenerator()
+ 
+ while True:
+  generation_screen(npc_generator.npcs)
+  
+  choice = input("\n-->").lower()
+  
+  if choice == "g":
+   npc_generator.generate_npcs()
+   
+  elif choice.isdigit():
+   index = int(choice) - 1
+   
+   if 0 <= index < len(npc_generator.npcs):
+    npc_screen(npc_generator.npcs[index])
+   
+  elif choice == "q":
+   break
+```
+
+## Result
+Now, you should be able to enter a number for an NPC. I entered 1 for example.
+
+<img width="720" height="405" alt="1_2FZdXdKyodBH8gWQnL-Cww" src="https://github.com/user-attachments/assets/bf98a27b-36f6-427b-88a2-a74b3db6a143" />
+
+And then have that NPC’s information displayed on the NPC Screen.
+
+<img width="720" height="405" alt="1_vlLYzLpxZu0e55O1k5PYOQ" src="https://github.com/user-attachments/assets/89ad058a-2b5a-4c4f-bc1c-edaa4c1b28e8" />
+
+## Complete Code
+Here’s is the complete code for the project.
+
+```
+import os
+import random
+
+def print_title(title):
+ os.system("cls")
+ 
+ print("-" * len(title))
+ 
+ print(title)
+ 
+ print("-" * len(title))
+ 
+def generation_screen(npcs):
+ print_title("Generate NPCs")
+ 
+ print("[G]enerate, [#] View NPC, [Q]uit\n")
+ 
+ for i, npc in enumerate(npcs, start=1):
+  print(f"{i}. {npc.name}")
+  
+def npc_screen(npc):
+ print_title(f"NPC: {npc.name}")
+ 
+ print(f"Name: {npc.name}")
+ 
+ print(f"\nRace: {npc.race}")
+ 
+ print(f"\nProfession: {npc.profession}")
+ 
+ print("\nPress Enter to go back...")
+ 
+ input()
+ 
+class NPCGenerator:
+ def __init__(self):
+  self.npcs = []
+  
+  self.first_names = [
+   "Aelric",
+   "Lyanna",
+   "Thorne",
+   "Elowen",
+   "Kael",
+  ]
+  
+  self.last_names = [
+   "Stormveil",
+   "Nightwhisper",
+   "Ironwood",
+   "Duskryn",
+   "Shadowmere",
+  ]
+  
+  self.races = [
+   "Human",
+   "Dwarf",
+   "Elf",
+   "Goblin",
+   "Ork",
+  ]
+  
+  self.professions = [
+   "Warrior",
+   "Mage",
+   "Thief",
+  ]
+  
+ def generate_npcs(self):
+  self.npcs = []
+  
+  for _ in range(10):
+   self.generate_npc()
+   
+ def generate_npc(self):
+  first_name = random.choice(self.first_names)
+  last_name = random.choice(self.last_names)
+  
+  race = random.choice(self.races)
+  
+  profession = random.choice(self.professions)
+  
+  npc = NPC(
+   first_name,
+   last_name,
+   race,
+   profession
+  )
+  
+  self.npcs.append(npc)
+  
+class NPC:
+ def __init__(self, first_name, last_name, race, profession):
+  self.first_name = first_name
+  
+  self.last_name = last_name
+  
+  self.name = f"{first_name} {last_name}"
+  
+  self.race = race
+  
+  self.profession = profession
+
+if __name__ == "__main__":
+ npc_generator = NPCGenerator()
+ 
+ while True:
+  generation_screen(npc_generator.npcs)
+  
+  choice = input("\n-->").lower()
+  
+  if choice == "g":
+   npc_generator.generate_npcs()
+   
+  elif choice.isdigit():
+   index = int(choice) - 1
+   
+   if 0 <= index < len(npc_generator.npcs):
+    npc_screen(npc_generator.npcs[index])
+   
+  elif choice == "q":
+   break
+```
+
+***
+# Conclusion
+You now have a simply system for procedurally generating NPCs using Python. While basic, this shows how games use data and logic to create characters dynamically. From here, you can expand the system with more attributes to make your NPCs more complex.
