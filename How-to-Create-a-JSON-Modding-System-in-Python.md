@@ -44,6 +44,7 @@ class Game:
   
   self.professions = []
 ```
+
 # The JSON Files
 Now, we have to create the JSON files that will determine what races and professions will show up during character creation.
 
@@ -229,6 +230,7 @@ PREFIX_LOADERS = {
  "races_": load_races,
  "professions_": load_professions,
 }
+```
 
 Back inside of load_data, we can now get the proper loader function by using the prefix.
 
@@ -394,3 +396,465 @@ Here are the race **JSON** files inside of the **data** folder.
 ```
 
 ***
+
+# Character Creation
+Now that the JSON parser is working, the next step is to implement the parsed data into a character creation system.
+
+## Character Race
+First, we need to remove the test code in main.py from the previous section.
+
+This is before removing the test code.
+
+```
+if __name__ == "__main__":
+ game = Game()
+ 
+ dataparsing.load_data(game)
+ 
+ print(game.races)
+ print(" ")
+ print(game.professions)
+```
+
+This is after removing the test code.
+
+```
+if __name__ == "__main__":
+ game = Game()
+ 
+ dataparsing.load_data(game)
+```
+
+The character creation system is going to have multiple screens. We’ll start by creating a function that will print out a formatted title for each screen.
+
+We’ll call it **print_title** and give it a title parameter.
+
+```
+def print_title(title):
+ pass
+```
+
+Next, we’ll clear the console.
+
+```
+def print_title(title):
+ os.system('cls')
+```
+
+The displayed title is going to be printed in-between two lines of dashes to give it a formatted look. The number of dashes is equal to the number of characters in the title string.
+
+```
+def print_title(title):
+ os.system('cls')
+ 
+ print('-' * len(title))
+ 
+ print('-' * len(title))
+```
+
+Now, we just have to print the title in-between the two lines of dashes.
+
+```
+def print_title(title):
+ os.system('cls')
+ 
+ print('-' * len(title))
+ 
+ print(title)
+ 
+ print('-' * len(title))
+```
+
+The first screen in the character creation system is the race screen, so we’ll add a method called **choose_race** to the **Game** object.
+
+```
+def choose_race(self):
+  pass
+```
+
+Next, we’ll store **self.player** into a **player** variable.
+
+```
+def choose_race(self):
+  player = self.player
+```
+
+While the player doesn’t have a valid race, we want to continue displaying the choose race screen.
+
+```
+def choose_race(self):
+  player = self.player
+  
+  while player.race == None:
+```
+
+Then we’ll display the screen title.
+
+```
+def choose_race(self):
+  player = self.player
+  
+  while player.race == None:
+   print_title("Character Creation - Race")
+```
+
+Now we’ll display each of the race options.
+
+```
+def choose_race(self):
+  player = self.player
+  
+  while player.race == None:
+   print_title("Character Creation - Race")
+   
+   for i, race in enumerate(self.races, start=1):
+    print(f"{i}. {race}")
+```
+
+Next, we’ll get the player’s choice by using a try/except block.
+
+```
+def choose_race(self):
+  player = self.player
+  
+  while player.race == None:
+   print_title("Character Creation - Race")
+   
+   for i, race in enumerate(self.races, start=1):
+    print(f"{i}. {race}")
+    
+   try:
+    pass
+    
+   except ValueError:
+    pass
+```
+
+First, we’ll get the player’s input.
+
+```
+def choose_race(self):
+  player = self.player
+  
+  while player.race == None:
+   print_title("Character Creation - Race")
+   
+   for i, race in enumerate(self.races, start=1):
+    print(f"{i}. {race}")
+    
+   try:
+    choice = int(input("\n-->"))
+    
+   except ValueError:
+    pass
+```
+
+Second, we’ll make sure that the choice maps to one of the races and then assign the race to the player character. If the choice doesn’t map to a race, we’ll raise a **ValueError**.
+
+```
+def choose_race(self):
+  player = self.player
+  
+  while player.race == None:
+   print_title("Character Creation - Race")
+   
+   for i, race in enumerate(self.races, start=1):
+    print(f"{i}. {race}")
+    
+   try:
+    choice = int(input("\n-->"))
+    
+    if 1 <= choice <= len(self.races):
+     player.race = self.races[choice - 1]
+     
+    else:
+     raise ValueError
+    
+   except ValueError:
+    pass
+```
+
+Then we’ll add a **create_character** method to the **Game** object and call the **choose_race** method inside of it.
+
+```
+def create_character(self):
+  self.choose_race()
+```
+
+Finally, we’ll call **game.create_character** inside of the if statement at the bottom of **main.py**.
+
+```
+if __name__ == "__main__":
+ game = Game()
+ 
+ dataparsing.load_data(game)
+ 
+ game.create_character()
+```
+
+## Result
+If you run the code, you should see a list of all of the race options you modded in and should be able to select one with no errors.
+
+<img width="1400" height="788" alt="1_bYcpuvWYSe0sw1sgM1XlGA" src="https://github.com/user-attachments/assets/32d38660-b8b3-472a-96e1-728981bcce83" />
+
+## Character Profession
+The next screen we’re going to work on is the character profession screen. Let’s add a **choose_profession** method to the **Game** object.
+
+```
+def choose_profession(self):
+  pass
+```
+
+Like before, we’ll store **self.player** inside of a player variable, continue displaying the screen as long as **player.profession** is **None**, and display the title screen.
+
+```
+def choose_profession(self):
+  player = self.player
+  
+  while player.profession == None:
+   print_title("Character Creation - Profession")
+```
+
+Then we’re going to display the professions as a numbered list.
+
+```
+def choose_profession(self):
+  player = self.player
+  
+  while player.profession == None:
+   print_title("Character Creation - Profession")
+   
+   for i, profession in enumerate(self.professions, start=1):
+    print(f"{i}. {profession}")
+```
+
+Next, we’ll get player input and assign the chosen profession to the player character.
+
+```
+def choose_profession(self):
+  player = self.player
+  
+  while player.profession == None:
+   print_title("Character Creation - Profession")
+   
+   for i, profession in enumerate(self.professions, start=1):
+    print(f"{i}. {profession}")
+    
+   try:
+    choice = int(input("\n-->"))
+    
+    if 1 <= choice <= len(self.professions):
+     player.profession = self.professions[choice - 1]
+     
+    else:
+     raise ValueError
+   
+   except ValueError:
+    pass
+```
+
+Finally, we’ll call **choose_profession** inside of the **create_character** method.
+
+```
+def create_character(self):
+  self.choose_race()
+  
+  self.choose_profession()
+```
+
+## Result
+<img width="1400" height="788" alt="1_d-_bw-66fJnA6azB7_oiKA" src="https://github.com/user-attachments/assets/3161b6fe-59ed-437f-ab6e-7c0ba6b21572" />
+
+If you run the code, you should see a list of all of the profession options you modded in and should be able to select one with no errors.
+
+## Character Sheet
+The last thing to do is to display a character sheet so that the player can see what kind of character they created. We’ll need to add a **character_sheet** method to the **Game** object.
+
+```
+def character_sheet(self):
+  pass
+```
+
+Now, we’ll store **self.player** in a player variable and display the screen name.
+
+```
+def character_sheet(self):
+  player = self.player
+  
+  print_title("Character Sheet")
+```
+
+Then we’ll print the character’s race and profession.
+
+```
+def character_sheet(self):
+  player = self.player
+  
+  print_title("Character Sheet")
+  
+  print(f"Race: {player.race}")
+  
+  print(f"Profession: {player.profession}")
+```
+
+Finally, we’ll call **character_sheet** inside of the **create_character** method.
+
+```
+def create_character(self):
+  self.choose_race()
+  
+  self.choose_profession()
+  
+  self.character_sheet()
+```
+
+## Result
+You should now be able to complete the entire character creation process. Starting with choosing your character’s race.
+
+<img width="1400" height="788" alt="1_F5M7AhNFxTqPe8jhbe9nsA" src="https://github.com/user-attachments/assets/170e32d2-b8b8-4096-a984-76fcc5200269" />
+
+Choosing your character’s profession.
+
+<img width="1400" height="788" alt="1_beGopVaoYayeW-YiwQxKow" src="https://github.com/user-attachments/assets/1ae18285-3ef6-461e-b84b-3bbfebad446e" />
+
+And finally viewing your character’s information in the character sheet.
+
+<img width="1400" height="788" alt="1_ApsJoTkBVwf0vP-0JGzFgQ" src="https://github.com/user-attachments/assets/627fe490-12f1-433c-9c4a-ac27dd7033ff" />
+
+## Complete Code
+Here’s the code for the entire project.
+
+**main.py**
+
+```
+import os
+import dataparsing
+
+def print_title(title):
+ os.system('cls')
+ 
+ print('-' * len(title))
+ 
+ print(title)
+ 
+ print('-' * len(title))
+
+class Player:
+ def __init__(self):
+  self.race = None
+  
+  self.profession = None
+  
+class Game:
+ def __init__(self):
+  self.player = Player()
+  
+  self.races = []
+  
+  self.professions = []
+  
+ def create_character(self):
+  self.choose_race()
+  
+  self.choose_profession()
+  
+  self.character_sheet()
+  
+ def choose_race(self):
+  player = self.player
+  
+  while player.race == None:
+   print_title("Character Creation - Race")
+   
+   for i, race in enumerate(self.races, start=1):
+    print(f"{i}. {race}")
+    
+   try:
+    choice = int(input("\n-->"))
+    
+    if 1 <= choice <= len(self.races):
+     player.race = self.races[choice - 1]
+     
+    else:
+     raise ValueError
+    
+   except ValueError:
+    pass
+    
+ def choose_profession(self):
+  player = self.player
+  
+  while player.profession == None:
+   print_title("Character Creation - Profession")
+   
+   for i, profession in enumerate(self.professions, start=1):
+    print(f"{i}. {profession}")
+    
+   try:
+    choice = int(input("\n-->"))
+    
+    if 1 <= choice <= len(self.professions):
+     player.profession = self.professions[choice - 1]
+     
+    else:
+     raise ValueError
+   
+   except ValueError:
+    pass
+    
+ def character_sheet(self):
+  player = self.player
+  
+  print_title("Character Sheet")
+  
+  print(f"Race: {player.race}")
+  
+  print(f"Profession: {player.profession}")
+
+if __name__ == "__main__":
+ game = Game()
+ 
+ dataparsing.load_data(game)
+ 
+ game.create_character()
+```
+
+**dataparsing.py**
+
+```
+import json
+import os
+
+def load_data(game, data_path="data"):
+ for file in os.listdir(data_path):
+  if not file.endswith(".json"):
+   continue
+   
+  path = os.path.join(data_path, file)
+  
+  with open(path, "r", encoding="utf-8") as f:
+   data = json.load(f)
+   
+  prefix = file.split("_")[0] + "_"
+  
+  loader_func = PREFIX_LOADERS.get(prefix)
+  
+  if loader_func:
+   loader_func(game, data)
+  
+def load_races(game, data):
+ game.races = list(dict.fromkeys(game.races + data))
+ 
+def load_professions(game, data):
+ game.professions = list(dict.fromkeys(game.professions + data))
+ 
+PREFIX_LOADERS = {
+ "races_": load_races,
+ "professions_": load_professions,
+}
+```
+
+***
+
+# Conclusion
+You now have a simple JSON modding system that allows you to add new races and professions to your game without modifying the code itself. This same approach can later be expanded to support other types of game data like items, enemies, spells, and quests.
